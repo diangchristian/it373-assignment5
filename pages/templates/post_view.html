@@ -11,6 +11,7 @@
  <p>{{ post.body }}</p>
  
    <h4>Comments ({{ post.comments.count }})</h4>
+   <a href="{% url "post_comment" post.pk %}">Add new comment</a>
    <ul>
       {% for comment in post.comments.all %}
          <li><strong>{{ comment.author }}:</strong> {{ comment.text }} | {{ comment.created_at|timesince}} ago.</li>

@@ -13,14 +13,14 @@ class PostAdmin(admin.ModelAdmin):
     list_filter = ("created_at",)
     ordering = ("-created_at",)
 
-# @admin.register(Comment)
-# class CommentAdmin(admin.ModelAdmin):
-#     list_display = ("author", "post", "created_at")
-#     search_fields = ("author", "text")
-#     list_filter = ("created_at",)
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ("author", "post", "created_at")
+    search_fields = ("author", "text")
+    list_filter = ("created_at",)
 
 # @admin.register(Student)
 
 # @admin.register(Course)
 
-# @admin.register(Enrollment)
+# @admin.register(Enrollment)   

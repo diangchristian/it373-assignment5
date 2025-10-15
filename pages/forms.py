@@ -1,5 +1,5 @@
 from django import forms
-from .models import Post
+from .models import Post, Comment
 
 class PostForm(forms.ModelForm):
     class Meta:
@@ -13,3 +13,15 @@ class PostForm(forms.ModelForm):
         if len(t) < 3:
             raise forms.ValidationError('Title too short.')
         return t
+    
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['text']
+    
+    def clean_body(self):
+        b = self.cleaned_data['text']
+        if len(b) < 5:
+            raise forms.ValidationError('Comment too short.')
+        return b
+

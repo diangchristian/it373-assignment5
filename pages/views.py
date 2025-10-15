@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponseBadRequest
 from django.contrib import messages
-from pages.forms import PostForm
+from pages.forms import PostForm, CommentForm
 from pages.models import Post
 
 # Create your views here.
@@ -73,3 +73,21 @@ def post_delete(request, pk):
         messages.success(request, f"Post `{post.title}` was deleted")
         return redirect('post_list')
     return render(request, 'post_confirm_delete.html', {'post': post})
+
+
+def post_comment(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)  
+            comment.post = post               
+            comment.author = request.user
+            comment.save()
+            messages.success(request, 'Added comment')
+            return redirect('post_view', pk=post.pk)
+        messages.error(request, 'Please correct the errors below.')
+    else:
+        form = CommentForm()
+         
+    return render(request,'comment_form.html', {'form' : form})
